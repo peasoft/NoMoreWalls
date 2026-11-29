@@ -4,22 +4,23 @@ proxies:
   port: 443
   server: 193.108.119.78
   type: trojan
-- alterId: 0
-  cipher: auto
-  name: 🇩🇪 德国 | DEU 9
-  port: 2080
-  server: 109.94.164.74
+- name: 🇩🇪 德国 | DEU 10
+  network: ws
+  password: d0298536-d670-4045-bbb1-ddd5ea68683e
+  port: 443
+  server: 104.26.7.37
   skip-cert-verify: true
-  tls: false
-  type: vmess
+  sni: azadnet-4tt.pages.dev
+  type: trojan
   udp: true
-  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
-- alterId: 0
-  cipher: auto
-  name: '🇩🇪 德国 | DEU #9'
-  network: tcp
-  port: 2080
-  server: 109.94.164.74
-  tls: false
-  type: vmess
-  uuid: b7e3e8af-d1ca-45da-a95f-8b9ad77398b1
+  ws-opts:
+    headers:
+      Host: azadnet-4tt.pages.dev
+    path: /azadnet-4tt.pages.dev/?ed=2560&PROT_TYPE=trojan
+- name: '🇩🇪 德国 | DEU #10'
+  password: d0298536-d670-4045-bbb1-ddd5ea68683e
+  port: 443
+  server: 104.26.7.37
+  skip-cert-verify: true
+  sni: azadnet-4tt.pages.dev
+  type: trojan
