@@ -9,15 +9,17 @@ proxies:
   sni: psstatic.cdn.bcebos.com
   tls: false
   type: hysteria2
-- name: 🇺🇸 27@exclavevpn
+- auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  name: '🇩🇪 德国 | DEU #5'
   password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
   port: 443
   server: 135.126.21.106
+  skip-cert-verify: true
   sni: de1-balance.rezproffx.ru
   tls: false
   type: hysteria2
 - auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  name: '🇩🇪 德国 | DEU #1'
+  name: '🇩🇪 德国 | DEU #19'
   password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
   port: 443
   server: 135.126.21.107
@@ -31,6 +33,16 @@ proxies:
   server: 54.213.89.22
   skip-cert-verify: true
   sni: vk.com
+  tls: false
+  type: hysteria2
+- alpn:
+  - h3
+  name: 🇺🇸233334 | ⚡️Telegram = t.me/L...
+  password: 656cbecc-762f-406d-ae0d-847dae18f67a
+  port: 26003
+  server: 154.31.157.67
+  skip-cert-verify: true
+  sni: www.bing.com
   tls: false
   type: hysteria2
 - name: 🇺🇸[www.v2nodes.com] vless-US-1...
@@ -181,62 +193,31 @@ proxies:
   name: 🇷🇺 俄罗斯 | RUS
   network: grpc
   port: 443
-  server: 201.24.116.192
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS 2
-  network: grpc
-  port: 443
   server: 201.51.12.98
   servername: vps3.nemnogogo.com
   tls: true
   type: vless
   udp: true
   uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+- client-fingerprint: firefox
+  name: '🇷🇺 俄罗斯 | RUS #2'
+  network: tcp
+  port: 443
+  server: 185.189.195.19
+  servername: ktbglppbcjbtwbwidu.fcloudservices.site
+  tls: true
+  type: vless
+  udp: true
+  uuid: 00000000-0000-0001-0000-000000000000
+  ws-opts:
+    path: /
 - alpn:
   - h2
   client-fingerprint: firefox
   grpc-opts:
     grpc-mode: gun
-    grpc-service-name: glush.de6.v1
+    grpc-service-name: mobile.api.Event
   name: 🇷🇺 俄罗斯 | RUS 3
-  network: grpc
-  port: 443
-  server: sandstone.gerqix.online
-  servername: sandstone.gerqix.online
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS 4
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS 5
   network: grpc
   port: 443
   server: leviko-ru0640.shopingggg.ir
@@ -245,69 +226,22 @@ proxies:
   type: vless
   udp: true
   uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h3
-  auth: 216c50f9-37dc-457d-b3f5-90732791d10d
-  down: 200
-  name: 🇺🇸 美国 | USA
-  password: 216c50f9-37dc-457d-b3f5-90732791d10d
-  port: 443
-  server: 45.86.74.193
-  skip-cert-verify: true
-  sni: media.embrofree.org
-  type: hysteria2
-  udp: true
-  up: 100
-- alpn:
-  - h2
-  client-fingerprint: chrome
+- client-fingerprint: firefox
   name: '🇺🇸 美国 | USA #2'
-  network: xhttp
-  port: 443
-  server: 109.172.87.68
-  servername: rusamicro67.richhoodfoc.com
+  network: ws
+  port: 8443
+  server: 141.193.213.20
+  servername: sg16.gigaray.store
   tls: true
   type: vless
   udp: true
-  uuid: f4b08bf1-d9bd-4755-aa88-ba922282c608
-  xhttp-opts:
-    host: rusamicro67.richhoodfoc.com
-    mode: auto
-    path: /api/v2/telemetry/c3a474d77a
-- name: '🇺🇸 美国 | USA #4'
-  network: ws
-  port: 15555
-  server: 176.122.176.214
-  tls: false
-  type: vless
-  udp: true
-  uuid: 0fcced9f-7436-48e1-b268-f837be824506
-  ws-opts:
-    path: /ws
-- alterId: 0
-  cipher: auto
-  name: '🇺🇸 美国 | USA #5'
-  network: ws
-  port: 16648
-  server: fctwi.xiaoyan.io
-  skip-cert-verify: true
-  tls: false
-  type: vmess
-  uuid: 967fbc94-fccd-46c2-9241-be92d4906186
+  uuid: 131e581e-42c2-474d-a22f-91d19f5b4652
   ws-opts:
     headers:
-      Host: 86714acc4cc5924e812db1c117db832f.mobgslb.tbcache.com
-    path: /
-- name: 🇺🇸 美国 | USA 6
+      Host: sg16.gigaray.store
+    path: /gigaray
+- name: 🇺🇸 美国 | USA 4
   password: e747a3a6-1759-4211-a759-75e0ef2ea52b
-  port: 443
-  server: signal.lovehk.xyz
-  skip-cert-verify: true
-  sni: signal.lovehk.xyz
-  type: anytls
-  udp: true
-- name: 🇺🇸 美国 | USA 7
-  password: 934f37d8-efdc-4bb2-9cd3-d55ae5de6213
   port: 443
   server: signal.lovehk.xyz
   skip-cert-verify: true
@@ -318,17 +252,6 @@ proxies:
   grpc-opts:
     grpc-service-name: ''
   name: '🇷🇺 俄罗斯 | RUS #1'
-  network: grpc
-  port: 443
-  server: 201.24.116.192
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: ''
-  name: '🇷🇺 俄罗斯 | RUS #2'
   network: grpc
   port: 443
   server: 201.51.12.98
@@ -344,42 +267,8 @@ proxies:
   name: '🇷🇺 俄罗斯 | RUS #3'
   network: grpc
   port: 443
-  server: sandstone.gerqix.online
-  servername: sandstone.gerqix.online
-  tls: true
-  type: vless
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: ''
-  name: '🇷🇺 俄罗斯 | RUS #4'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: ''
-  name: '🇷🇺 俄罗斯 | RUS #5'
-  network: grpc
-  port: 443
   server: leviko-ru0640.shopingggg.ir
   servername: vps3.nemnogogo.com
   tls: true
   type: vless
   uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- name: '🇺🇸 美国 | USA #1'
-  password: 216c50f9-37dc-457d-b3f5-90732791d10d
-  port: 443
-  server: 45.86.74.193
-  skip-cert-verify: true
-  sni: media.embrofree.org
-  tls: false
-  type: hysteria2
