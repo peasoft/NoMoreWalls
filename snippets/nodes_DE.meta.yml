@@ -1,12 +1,4 @@
 proxies:
-- name: 🇩🇪  29@exclavevpn
-  password: 6345ee32-7b62-4584-902d-07cfe588a02e
-  port: 25232
-  server: es2b.h1cloud.club
-  skip-cert-verify: true
-  sni: 03e488t.es9.h1clayd.click
-  tls: false
-  type: hysteria2
 - name: 🇩🇪 1@exclavevpn
   password: 89a4df1a-9b59-42e9-8dea-f859b0161d29
   port: 443
@@ -21,6 +13,17 @@ proxies:
   name: 🇩🇪[www.v2nodes.com] vless-DE-1...
   network: grpc
   port: 443
+  server: 179.254.166.6
+  servername: voucherportal.cleanfoodshop.org
+  tls: true
+  type: vless
+  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #2'
+  network: grpc
+  port: 443
   server: 179.254.166.8
   servername: rankbackoff.cleanfoodshop.org
   tls: true
@@ -31,7 +34,7 @@ proxies:
   client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: glush.de5.v1
-  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #1'
+  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #3'
   network: grpc
   port: 443
   server: 72.56.238.135
@@ -40,26 +43,11 @@ proxies:
   type: vless
   uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
 - alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #2'
-  network: ws
-  port: 443
-  server: mintleaf.moltex.click
-  servername: mintleaf.moltex.click
-  tls: true
-  type: vless
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-  ws-opts:
-    headers:
-      Host: mintleaf.moltex.click
-    path: /api/de4/stream
-- alpn:
   - h2
   client-fingerprint: firefox
   grpc-opts:
     grpc-service-name: glush.de6.v1
-  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #5'
+  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #6'
   network: grpc
   port: 443
   server: sandstone.gerqix.online
@@ -70,7 +58,7 @@ proxies:
 - alpn:
   - http/1.1
   client-fingerprint: firefox
-  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #6'
+  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #7'
   network: ws
   port: 443
   server: 81.200.158.26
@@ -83,16 +71,22 @@ proxies:
       Host: foliose.merlano.monster
     path: /api/de2/stream
 - cipher: 2022-blake3-chacha20-poly1305
-  name: 🏳[www.v2nodes.com] ss-
+  name: 🇩🇪[www.v2nodes.com] ss-DE-1624...
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
   server: 47.254.128.109
   type: ss
 - cipher: 2022-blake3-chacha20-poly1305
-  name: 🇩🇪[www.v2nodes.com] ss-DE-1622...
+  name: '🇩🇪[www.v2nodes.com] ss-DE-1624... #1'
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   port: 443
   server: 47.254.170.95
+  type: ss
+- cipher: 2022-blake3-chacha20-poly1305
+  name: 🇩🇪[www.v2nodes.com] ss-DE-1622...
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.143.169
   type: ss
 - cipher: 2022-blake3-chacha20-poly1305
   name: 🇩🇪[www.v2nodes.com] ss-DE-1608...
@@ -113,92 +107,25 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇩🇪DE_2|3.3MB/s
-  password: 'null'
+- client-fingerprint: firefox
+  name: '🇩🇪 德国 | DEU #1'
+  network: xhttp
   port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
+  server: 107.150.93.52
+  servername: 30b206c7.ferrin.uk
   tls: true
-  type: http
-  username: 'null'
-- name: DK_speednode_0005
-  password: None
-  port: 9002
-  server: 158.173.154.4
-  skip-cert-verify: true
-  tls: true
-  type: http
+  type: vless
   udp: true
-- name: 🇩🇪DE_4|1.7MB/s
-  password: 'null'
-  port: 9002
-  server: 158.173.154.3
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-- cipher: 2022-blake3-aes-256-gcm
-  name: '🇩🇪 德国 | DEU #4'
-  password: 9k/CB5Sgifu50/Z7forXaQo64M+oeaXMvFZk/bGYZiM=:a6AQVWjCCztlTHDHYaxlvdF+83KRbmEcdlB9hhKfnXs=
-  port: 14326
-  server: 65.109.184.160
+  uuid: 30b206c7-d2b5-4ba7-acf6-5e09b67fc602
+  xhttp-opts:
+    path: /
+- cipher: 2022-blake3-chacha20-poly1305
+  name: '🇩🇪 德国 | DEU #2'
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.171.1
   type: ss
   udp: true
-- alpn:
-  - ''
-  alterId: 0
-  cipher: auto
-  name: 🇩🇪 德国 | DEU 7
-  port: 36467
-  server: 65.109.184.160
-  skip-cert-verify: true
-  tls: false
-  type: vmess
-  udp: true
-  uuid: 4960b687-db9f-4a25-96dd-1ced88214c34
-- name: '🇩🇪 德国 | DEU #8'
-  network: tcp
-  port: 28617
-  server: 65.109.184.160
-  tls: false
-  type: vless
-  udp: true
-  uuid: 4960b687-db9f-4a25-96dd-1ced88214c34
-  ws-opts:
-    path: /
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: 🇩🇪 德国 | DEU 11
-  network: grpc
-  port: 443
-  server: 179.254.166.6
-  servername: voucherportal.cleanfoodshop.org
-  tls: true
-  type: vless
-  udp: true
-  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
-- alterId: 0
-  cipher: auto
-  name: '🇩🇪 德国 | DEU #7'
-  network: tcp
-  port: 36467
-  server: 65.109.184.160
-  tls: false
-  type: vmess
-  uuid: 4960b687-db9f-4a25-96dd-1ced88214c34
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: ''
-  name: '🇩🇪 德国 | DEU #11'
-  network: grpc
-  port: 443
-  server: 179.254.166.6
-  servername: voucherportal.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
 - name: DE_speednode_0003
   password: None
   port: 443
