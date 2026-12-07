@@ -84,7 +84,14 @@ proxies:
   port: 19999
   server: 167.17.64.22
   type: ss
-- name: 🇫🇷 法国 | FRA 2
+- name: 🇫🇷[www.v2nodes.com] trojan-FR-...
+  password: 5GLNLmNZFM
+  port: 2083
+  server: 159.194.246.98
+  skip-cert-verify: false
+  sni: 159.194.246.98
+  type: trojan
+- name: 🇫🇷 法国 | FRA 3
   password: dongtaiwang.com
   port: 23550
   server: ip5.934618.xyz
@@ -92,6 +99,20 @@ proxies:
   sni: ip5.934618.xyz
   type: anytls
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: 🇫🇷FR_3|2.9MB/s
+  password: dongtaiwang.com
+  port: 24667
+  server: 62.210.124.132
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
 - name: FR_speednode_0007
   port: 6103
   server: 87.98.174.157
@@ -99,3 +120,19 @@ proxies:
   tls: true
   type: http
   udp: true
+- alpn:
+  - h2
+  client-fingerprint: firefox
+  name: '🇫🇷 法国 | FRA #2'
+  network: xhttp
+  port: 443
+  server: api.ferrin.uk
+  servername: 96c7d0b7.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: 96c7d0b7-8b24-4475-92a7-5bdb8f2c1b50
+  xhttp-opts:
+    host: api.ferrin.uk
+    mode: stream-one
+    path: /fr
