@@ -24,6 +24,7 @@ import threading
 import sys
 import os
 import copy
+import re
 from types import FunctionType as function
 from typing import Set, List, Dict, Union, Callable, Any, Optional, Iterable, cast
 from typing_extensions import TypedDict, Self
@@ -133,9 +134,11 @@ META_CIPHER_SS = """aes-128-ctr aes-128-cfb aes-128-gcm aes-128-ccm aes-128-gcm-
 FAKE_IPS = "8.8.8.8; 8.8.4.4; 4.2.2.2; 4.2.2.1; 114.114.114.114; 127.0.0.1; 0.0.0.0".split('; ')
 FAKE_DOMAINS = ".google.com .github.com".split()
 
+BLOCKED_DOMAINS = ".cloudfront.net".split()
+
 FETCH_TIMEOUT = (6, 5)
 
-BANNED_WORDS = b64decodes('5rOV6L2uIOi9ruWtkCDova4g57uDIOawlCDlip8g5L2/5YqyIOWKsiDliqrlipsg5Yqg5rK5IOWlsyDmnYMg6L+Q5YqoIOaWsOmXuyDnv7vlopkg6Ieq55SxIG9uZ3RhaXdhbiBBbHZpbjk5OTkgbmV3cGFjIGZhbnFpYW5n').split()
+BANNED_WORDS = b64decodes('5rOV6L2uIOi9ruWtkCDova4g57uDIOawlCDlip8g5L2/5YqyIOWKsiDliqrlipsg5Yqg5rK5IOWlsyDmnYMg6L+Q5YqoIOaWsOmXuyDnv7vlopkg6Ieq55SxIG9uZ3RhaXdhbiBsdmluOTk5IG5ld3BhYyBmYW5xaWFuZw==').split()
 
 # !!! JUST FOR DEBUGING !!!
 DEBUG_NO_NODES = os.path.exists("local_NO_NODES")
@@ -575,7 +578,7 @@ class Node:
                 r += 6
             if '\N{RIGHT-TO-LEFT MARK}' in name:
                 r -= 3
-            if any(word in name for word in BANNED_WORDS):
+            if any(word in name.lower() for word in BANNED_WORDS):
                 r -= 100
             return r
         return sorted(list(self.names), key=rate)[0]
@@ -596,7 +599,7 @@ class Node:
         name = ''.join([chr(c) for c in name])
         name = name.replace(chr(10144), '->')
         for word in BANNED_WORDS:
-            name = name.replace(word, '*'*len(word))
+            name = re.sub(word, '*'*len(word), name, flags=re.IGNORECASE)
         if len(name) > max_len:
             name = name[:max_len]
             if '\N{RIGHT-TO-LEFT MARK}' in name:
@@ -606,6 +609,8 @@ class Node:
         if FETCH_CONFIG['name_show_type']:
             if self.type in ('ss', 'ssr', 'vless', 'tuic'):
                 tp = self.type.upper()
+            elif self.type == 'anytls':
+                tp = 'AnyTLS'
             else:
                 tp = self.type.title()
             name = f'[{tp}] ' + name
@@ -625,16 +630,21 @@ class Node:
             server = self.data['server']
             if not isValidHost(server): return True
             if server in FAKE_IPS: return True
-            for domain in FAKE_DOMAINS:
+            for domain in FAKE_DOMAINS + BLOCKED_DOMAINS:
                 if server == domain.lstrip('.'): return True
                 if server.endswith(domain): return True
             if self.data['port'] < 20: return True
             # TODO: Fake UUID
             # if self.type == 'vmess' and len(self.data['uuid']) != len(DEFAULT_UUID):
             #     return True
-            if 'sni' in self.data and 'google.com' in self.data['sni'].lower():
-                # That's not designed for China
-                self.data['sni'] = 'www.bing.com'
+            if 'sni' in self.data:
+                sni: str = self.data['sni'].lower()
+                # Some SNI are unusable in China
+                if "google.com" in sni:
+                    self.data['sni'] = "dl.google.com"
+                elif sni.endswith("googleapis.com"):
+                    # ajax.googleapis.com
+                    self.data['sni'] = "fonts.googleapis.com"
         except Exception:
             print("无法验证的节点！", file=sys.stderr)
             traceback.print_exc(file=sys.stderr)

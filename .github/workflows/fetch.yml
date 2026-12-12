@@ -19,13 +19,13 @@ concurrency:
 
 jobs:
   fetch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
+    env:
+      TZ: Asia/Shanghai
     steps:
     - name: 迁出代码
       uses: actions/checkout@v7
-    - name: 设置时区
-      run: sudo timedatectl set-timezone 'Asia/Shanghai'
     - name: 安装 Python
       uses: actions/setup-python@v7
       with:
@@ -37,7 +37,7 @@ jobs:
       run: python ./fetch.py
 
     - name: 提交更改
-      run: |                 
+      run: |
         git config --local user.email "actions@github.com"
         git config --local user.name "GitHub Actions"
         git pull origin master
