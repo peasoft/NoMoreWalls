@@ -37,6 +37,12 @@ proxies:
   port: 19999
   server: 38.109.228.149
   type: ss
+- cipher: chacha20-ietf-poly1305
+  name: '🇫🇷[www.v2nodes.com] ss-FR-1627... #1'
+  password: rvwD6ST56X0IqCVxinkkz7
+  port: 22
+  server: 54.36.209.221
+  type: ss
 - cipher: aes-256-gcm
   name: 🇫🇷[www.v2nodes.com] ss-FR-1626...
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -91,12 +97,6 @@ proxies:
   port: 19999
   server: 172.99.189.142
   type: ss
-- cipher: aes-256-gcm
-  name: '🇫🇷[www.v2nodes.com] ss-FR-1615... #3'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.22
-  type: ss
 - alpn:
   - http/1.1
   name: 🇫🇷[www.v2nodes.com] trojan-FR-...
@@ -128,7 +128,7 @@ proxies:
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  name: 🇫🇷 法国 | FRA 2
+  name: 🇫🇷 法国 | FRA 3
   port: 24667
   protocol: udp
   server: 62.210.70.191
@@ -136,21 +136,30 @@ proxies:
   type: hysteria
   udp: true
   up: 11
-- name: FR_speednode_0016
-  port: 23856
-  server: 51.159.225.196
+- name: 🇫🇷FR_5|1.5MB/s
+  password: 'null'
+  port: 6103
+  server: 87.98.174.157
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: FR_speednode_0017
-  password: None
-  port: 23856
-  server: 51.159.225.196
-  skip-cert-verify: true
+  username: 'null'
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  name: '🇫🇷 法国 | FRA #1'
+  network: xhttp
+  port: 8443
+  server: drdrqex.omegagr.online
+  servername: drdrqex.omegagr.online
   tls: true
-  type: http
+  type: vless
   udp: true
+  uuid: 2a7a9fe2-6cb0-4b64-9700-e8bcc557a88e
+  xhttp-opts:
+    host: drdrqex.omegagr.online
+    mode: stream-up
+    path: /orbit/23eeb53b95f6d87647c427f667c60530
 - name: FR_speednode_0018
   password: 'null'
   port: 23856
