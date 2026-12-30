@@ -37,12 +37,6 @@ proxies:
   port: 19999
   server: 38.109.228.149
   type: ss
-- cipher: chacha20-ietf-poly1305
-  name: '🇫🇷[www.v2nodes.com] ss-FR-1627... #1'
-  password: rvwD6ST56X0IqCVxinkkz7
-  port: 22
-  server: 54.36.209.221
-  type: ss
 - cipher: aes-256-gcm
   name: 🇫🇷[www.v2nodes.com] ss-FR-1626...
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -101,12 +95,6 @@ proxies:
   name: '🇫🇷[www.v2nodes.com] ss-FR-1615... #3'
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 167.17.64.175
-  type: ss
-- cipher: aes-256-gcm
-  name: '🇫🇷[www.v2nodes.com] ss-FR-1615... #4'
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
   server: 167.17.64.22
   type: ss
 - alpn:
@@ -128,49 +116,6 @@ proxies:
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  name: 🇫🇷 法国 | FRA 3
-  port: 24667
-  protocol: udp
-  server: 62.210.70.191
-  skip-cert-verify: true
-  type: hysteria
-  udp: true
-  up: 11
-  x-toolall-mihomo: true
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  encryption: none
-  name: 🇫🇷FR_2|3.2MB/s
-  network: xhttp
-  port: 443
-  server: catalog.ekbmoeskline.ru
-  servername: catalog.ekbmoeskline.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: 1d63fd50-052b-4ac3-81a9-c2e391e068e2
-  xhttp-opts:
-    host: catalog.ekbmoeskline.ru
-    mode: packet-up
-    path: /api/uploadFile/
-    reuse-settings:
-      c-max-reuse-times: '100'
-      h-keep-alive-period: 30
-      h-max-reusable-secs: '300'
-      max-concurrency: 16-32
-      max-connections: '0'
-    sc-max-each-post-bytes: 4096
-    uplink-data-key: X-Payload
-    uplink-data-placement: header
-    uplink-http-method: GET
-  xudp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
   name: 🇫🇷 法国 | FRA
   port: 36699
   protocol: udp
@@ -179,24 +124,27 @@ proxies:
   type: hysteria
   up: 11
 - alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: '🇫🇷 法国 | FRA #1'
-  network: xhttp
-  port: 443
-  server: 193.148.253.228
-  servername: mama2a.baklajann.ru
-  tls: true
-  type: vless
+  - h3
+  auth-str: dongtaiwang.com
+  auth_str: dongtaiwang.com
+  down: 55
+  name: 🇫🇷 法国 | FRA 2
+  port: 24667
+  protocol: udp
+  server: 62.210.70.191
+  skip-cert-verify: true
+  type: hysteria
   udp: true
-  uuid: 276cd6d9-d314-48b4-9834-eefb0b7b585f
-  xhttp-opts:
-    host: mama2a.baklajann.ru
-    mode: auto
-    path: /
-    sc-max-each-post-bytes: 524288
+  up: 11
 - name: FR_speednode_0016
+  port: 23856
+  server: 51.159.225.196
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: FR_speednode_0017
+  password: None
   port: 23856
   server: 51.159.225.196
   skip-cert-verify: true
@@ -212,6 +160,13 @@ proxies:
   type: http
   udp: true
   username: 'null'
+- name: FR_speednode_0019
+  port: 19362
+  server: 51.159.225.197
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
 - name: FR_speednode_0020
   port: 443
   server: 82.66.235.221
