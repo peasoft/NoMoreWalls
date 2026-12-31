@@ -22,14 +22,19 @@ proxies:
     headers:
       Host: permskiykray.click
     path: /
-- cipher: 2022-blake3-aes-256-gcm
-  name: 🇩🇪[www.v2nodes.com] ss-DE-1627...
-  password: 2Pq22x4kCwMqUDdYttru2GF2fAO4Rq6BQZcFTl4Fa+4=:CMBMnSP+DiD1uWnX5YetmRLXHuwz5p0vJ5iZTEOjnZM=
-  port: 55315
-  server: dc.goharirad.sbs
-  type: ss
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: '🇩🇪[www.v2nodes.com] vless-DE-1... #1'
+  port: 443
+  server: g-input-1.kryvento.ir
+  servername: g-output-1.kryvento.ir
+  tls: true
+  type: vless
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
 - cipher: aes-256-gcm
-  name: '🇩🇪[www.v2nodes.com] ss-DE-1627... #1'
+  name: 🇩🇪[www.v2nodes.com] ss-DE-1627...
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 152.233.20.235
@@ -58,6 +63,12 @@ proxies:
   port: 19999
   server: 82.153.62.99
   type: ss
+- cipher: aes-256-gcm
+  name: '🇩🇪[www.v2nodes.com] ss-DE-1626... #4'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.153.62.18
+  type: ss
 - name: 🇩🇪 德国2|@ripaojiedian
   network: tcp
   port: 2080
@@ -68,33 +79,56 @@ proxies:
   type: vless
   udp: true
   uuid: e2532983-7b0e-4210-d4a3-0c1984648fec
-- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
-  http-opts:
-    headers:
-      Host:
-      - tgju.org
-    method: GET
-    path:
-    - /api/v1/stream
-  name: '🇩🇪 德国 | DEU #19'
-  network: http
-  port: 80
-  server: grs3.camellora1.ir
-  tls: false
-  type: vless
-  udp: true
-  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
-- name: US_speednode_0179
+- name: DE_speednode_0005
   port: 443
-  server: 172.64.68.89
+  server: 213.109.163.119
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- name: 🇩🇪DE_3|1.2MB/s
-  password: 'null'
+- name: DK_speednode_0012
+  port: 9002
+  server: 158.173.154.4
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: DK_speednode_0014
+  password: None
+  port: 9002
+  server: 158.173.154.4
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  encryption: none
+  name: 🇩🇪DE_4|4.4MB/s
+  network: xhttp
   port: 443
-  server: 172.64.69.89
+  server: c1f801b9.rasterparcel.tech
+  servername: c1f801b9.rasterparcel.tech
+  tls: true
+  type: vless
+  udp: true
+  uuid: 0ced2225-8810-4154-893b-9089368af67d
+  xhttp-opts:
+    mode: auto
+    path: /conv4/stream/d34366ecdd31367d0fc76955c6b8d77c
+    reuse-settings:
+      h-keep-alive-period: 0
+      h-max-request-times: 600-900
+      h-max-reusable-secs: 1800-3000
+      max-connections: '1'
+    x-padding-bytes: 100-1000
+  xudp: true
+- name: 🇩🇪DE_5|2.6MB/s
+  password: 'null'
+  port: 9002
+  server: 158.173.154.1
   skip-cert-verify: true
   tls: true
   type: http
@@ -229,6 +263,22 @@ proxies:
   server: 47.87.179.3
   type: ss
   udp: true
+- encryption: mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM
+  http-opts:
+    headers:
+      Host:
+      - tgju.org
+    method: GET
+    path:
+    - /api/v1/stream
+  name: '🇩🇪 德国 | DEU #19'
+  network: http
+  port: 80
+  server: grs3.camellora1.ir
+  tls: false
+  type: vless
+  udp: true
+  uuid: f45a9021-3ce4-419b-9c43-c1f1703ee168
 - alterId: 0
   cipher: auto
   name: '🇩🇪 德国 | DEU #7'
@@ -248,13 +298,6 @@ proxies:
 - name: DE_speednode_0004
   port: 443
   server: 193.233.75.115
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: DE_speednode_0005
-  port: 443
-  server: 213.109.163.119
   skip-cert-verify: true
   tls: true
   type: http
